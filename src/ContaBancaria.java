@@ -4,6 +4,8 @@ public class ContaBancaria {
     private double chequeEspecial;
     private Pessoa titular;
 
+    private static final double TAXA_CHEQUE_ESPECIAL = 0.2;
+
 
     public ContaBancaria(Pessoa titular , String numeroConta, double saldo) {
         if (numeroConta == null || numeroConta.isBlank()) throw new IllegalArgumentException("O número da conta não pode ser nulo ou vazio.");
@@ -59,6 +61,13 @@ public class ContaBancaria {
 
         if (valor > saldo + chequeEspecial) throw new IllegalArgumentException("Saldo insuficiente.");
 
-        this.saldo -= valor;
+        //Aplicando taxa de 20% para cheques especiais
+        if (valor > saldo) {
+            double parteNormal = Math.max(saldo, 0);
+            double parteCheque = valor - parteNormal;
+            valor = parteNormal + (parteCheque * (1 + TAXA_CHEQUE_ESPECIAL));
+        }
+
+        saldo -= valor;
     }
 }
